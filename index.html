@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="FlowerShop — Fresh botanical bouquets, custom bouquet studio, seasonal tulips, hand-tied roses, and same-day floral delivery.">
+    <title>FlowerShop — Flower shop assignment</title>
+
+    <!-- Google Fonts: Playfair Display (Editorial Serif) + Plus Jakarta Sans (Clean UI Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/style.css">
+    <script defer src="script.js"></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ===================================================================
+         STICKY BOTANICAL NAVIGATION
+         =================================================================== -->
+    <header class="site-header" id="site-header">
+        <div class="container nav-container">
+            <a href="#home" class="brand-logo" aria-label="FlowerShop Home">
+                <svg class="brand-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 21V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    <path d="M12 11C12 6.5 15.5 3.5 19.5 4.5C20.5 8.5 17 12 12 11Z" fill="var(--surface-blush-deep)"
+                        stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                    <path d="M12 11C12 6.5 8.5 3.5 4.5 4.5C3.5 8.5 7 12 12 11Z" fill="var(--surface-sage-deep)"
+                        stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                    <path d="M12 16C14.8 16 17.2 14.3 18 12" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" />
+                </svg>
+                <span><span class="brand-accent">Flower</span>Shop</span>
+            </a>
+
+            <nav class="primary-nav" aria-label="Primary Navigation">
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#featured" class="nav-link">Featured</a></li>
+                    <li><a href="#occasions-section" class="nav-link">Occasions</a></li>
+                    <li><a href="#shop" class="nav-link">Shop</a></li>
+                    <li><a href="#bouquet-builder" class="nav-link">Studio</a></li>
+                    <li><a href="#reviews-section" class="nav-link">Reviews</a></li>
+                    <li><a href="#care-faq-section" class="nav-link">Care &amp; FAQ</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="icon-action-btn track-trigger-btn" id="nav-track-btn"
+                    aria-label="Track your flower order">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="1" y="3" width="15" height="13" rx="2"></rect>
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                        <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                        <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                    </svg>
+                    <span class="track-btn-label">Track</span>
+                </button>
+
+                <button type="button" class="icon-action-btn" id="nav-wishlist-btn"
+                    aria-label="View saved favorite flowers">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                        </path>
+                    </svg>
+                    <span class="action-badge" id="wishlist-count">0</span>
+                </button>
+
+                <button type="button" class="icon-action-btn cart-trigger-btn" id="nav-cart-btn"
+                    aria-label="Open shopping cart" aria-controls="cart-drawer" aria-expanded="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="cart-btn-label">Cart</span>
+                    <span class="action-badge" id="cart-count">0</span>
+                </button>
+
+                <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu"
+                    aria-expanded="false" aria-controls="mobile-nav">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-Down Navigation -->
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation" hidden>
+            <ul class="mobile-nav-links">
+                <li><a href="#home" class="mobile-nav-link">Home</a></li>
+                <li><a href="#featured" class="mobile-nav-link">Featured</a></li>
+                <li><a href="#occasions-section" class="mobile-nav-link">Shop by Occasion</a></li>
+                <li><a href="#shop" class="mobile-nav-link">Shop Collection</a></li>
+                <li><a href="#bouquet-builder" class="mobile-nav-link">Build Your Bouquet Studio</a></li>
+                <li><a href="#reviews-section" class="mobile-nav-link">Customer Reviews</a></li>
+                <li><a href="#care-faq-section" class="mobile-nav-link">Care Guide &amp; FAQ</a></li>
+                <li><a href="#contact" class="mobile-nav-link">Contact &amp; Custom Orders</a></li>
+                <li><button type="button" class="mobile-nav-link mobile-track-btn" id="mobile-track-btn">Track Order
+                        Status</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <!-- ===============================================================
+             HERO BANNER SECTION (Preserving original hero copy & asset)
+             =============================================================== -->
+        <section class="banner-section" id="home">
+            <div class="container banner">
+                <div class="heading">
+                    <span class="eyebrow-badge">Botanical Studio &bull; Hand-Tied Fresh Daily</span>
+                    <h1>Let's make <br class="desktop-br"> beautiful flowers a <br class="desktop-br"> part of your
+                        life.</h1>
+                    <p class="heading-p">
+                        It is a long established fact that a reader will be distracted by the readable <br
+                            class="desktop-br"> content of a page when looking at its layout.The point of using Lorem
+                        Ipsum is <br class="desktop-br"> that it has a more-or-less normal distribution of letters.
+                    </p>
+                    <div class="hero-cta-group">
+                        <button type="button" class="shop-now-btn btn-primary">Shop Now</button>
+                        <a href="#bouquet-builder" class="btn-secondary">Build Custom Bouquet</a>
+                    </div>
+                    <div class="hero-trust-notes">
+                        <span>&#10003; Fresh local stems</span>
+                        <span>&#10003; Same-day Dhaka dispatch</span>
+                        <span>&#10003; Free delivery over &#2547;2,500</span>
+                    </div>
+                </div>
+
+                <div class="heading-image">
+                    <div class="hero-floral-frame">
+                        <img src="./images/pngwing 10.png" alt="Vibrant pink and coral tulips hand-tied bouquet"
+                            width="420" height="510">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             OUR FEATURED FLOWERS (Preserving 3 arched boxes & labels)
+             =============================================================== -->
+        <section class="featured reveal-on-scroll" id="featured">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Curated Picks</span>
+                    <h2 class="featured-title">Our Featured Flowers</h2>
+                    <p class="title-P">
+                        It is a long established fact that a reader will be distracted by the readable <br
+                            class="desktop-br">content of a page when looking at its layout.
+                    </p>
+                </div>
+
+                <div class="featured-images">
+                    <article class="featured-card" data-quick-view="tulip-pink-trees" tabindex="0" role="button"
+                        aria-label="Quick view Pink flower trees - Magenta Tulips">
+                        <div class="box-1 featured-arch">
+                            <img src="./images/pngwing 6.png" alt="Pink flower trees — magenta tulip bouquet"
+                                width="210" height="275">
+                        </div>
+                        <div class="flower-text">
+                            <p>Pink flower trees</p>
+                            <span class="featured-sub">Magenta Tulip Bundle &bull; &#2547;1,350</span>
+                        </div>
+                    </article>
+
+                    <article class="featured-card" data-quick-view="bouquet-mixed-ribbon" tabindex="0" role="button"
+                        aria-label="Quick view Pink flower trees - Satin Ribbon Bouquet">
+                        <div class="box-2 featured-arch">
+                            <img src="./images/pngwing 5.png"
+                                alt="Pink flower trees — mixed crimson and blush bouquet with ribbon" width="230"
+                                height="260">
+                        </div>
+                        <div class="flower-text">
+                            <p>Pink flower trees</p>
+                            <span class="featured-sub">Crimson &amp; Anemone Ribbon &bull; &#2547;2,100</span>
+                        </div>
+                    </article>
+
+                    <article class="featured-card" data-quick-view="tulip-yellow-trees" tabindex="0" role="button"
+                        aria-label="Quick view Pink flower trees - Golden Sunburst Tulips">
+                        <div class="box-3 featured-arch">
+                            <img src="./images/pngwing 7.png"
+                                alt="Pink flower trees — sunlit yellow tulips with green foliage" width="210"
+                                height="275">
+                        </div>
+                        <div class="flower-text">
+                            <p>Pink flower trees</p>
+                            <span class="featured-sub">Golden Sunburst Tulips &bull; &#2547;1,200</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             SHOP BY OCCASION & MOOD
+             =============================================================== -->
+        <section class="occasions-section reveal-on-scroll" id="occasions-section" aria-labelledby="occasions-heading">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Curated Moods</span>
+                    <h2 class="featured-title" id="occasions-heading">Shop by Occasion &amp; Mood</h2>
+                    <p class="title-P">
+                        Select a sentiment below to filter our boutique catalog with hand-matched seasonal arrangements.
+                    </p>
+                </div>
+
+                <div class="occasions-grid" id="occasions-grid">
+                    <button type="button" class="occasion-card occasion-card--blush" data-occasion-mood="birthday">
+                        <div class="occasion-visual">
+                            <img src="./images/Rectangle 5.png"
+                                alt="Bright floral ceramic mug for Birthday celebrations" loading="lazy">
+                        </div>
+                        <div class="occasion-body">
+                            <span class="occasion-tag">Joyful &amp; Bright</span>
+                            <h3>Birthday</h3>
+                            <p>Vibrant stems &amp; keepsake gifts</p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="occasion-card occasion-card--rose" data-occasion-mood="anniversary">
+                        <div class="occasion-visual occasion-visual--cutout">
+                            <img src="./images/pngwing 8.png" alt="Scarlet tulips in glass vase for Anniversary"
+                                loading="lazy">
+                        </div>
+                        <div class="occasion-body">
+                            <span class="occasion-tag">Deep Romance</span>
+                            <h3>Anniversary</h3>
+                            <p>Crimson blooms &amp; velvet petals</p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="occasion-card occasion-card--sage" data-occasion-mood="wedding">
+                        <div class="occasion-visual">
+                            <img src="./images/Flower 01.png" alt="Blush pink garden roses for Wedding celebrations"
+                                loading="lazy">
+                        </div>
+                        <div class="occasion-body">
+                            <span class="occasion-tag">Soft Elegance</span>
+                            <h3>Wedding</h3>
+                            <p>Garden roses &amp; satin ribbons</p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="occasion-card occasion-card--mist" data-occasion-mood="sympathy">
+                        <div class="occasion-visual">
+                            <img src="./images/Rectangle 4.png" alt="Peaceful white and soft pink cosmos for Sympathy"
+                                loading="lazy">
+                        </div>
+                        <div class="occasion-body">
+                            <span class="occasion-tag">Gentle Comfort</span>
+                            <h3>Sympathy</h3>
+                            <p>Serene meadow palettes</p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="occasion-card occasion-card--ivory" data-occasion-mood="just-because">
+                        <div class="occasion-visual occasion-visual--cutout">
+                            <img src="./images/pngwing 7.png" alt="Golden sunlit tulips for Just Because moments"
+                                loading="lazy">
+                        </div>
+                        <div class="occasion-body">
+                            <span class="occasion-tag">Everyday Light</span>
+                            <h3>Just Because</h3>
+                            <p>Thoughtful spontaneous stems</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             INTERACTIVE SHOP CATALOG (Search, Filters, Sort, Quick View, Cart, Wishlist)
+             =============================================================== -->
+        <section class="shop-section reveal-on-scroll" id="shop" aria-labelledby="shop-heading">
+            <div class="container">
+                <div class="section-header shop-header">
+                    <span class="section-kicker">Botanical Boutique</span>
+                    <h2 class="featured-title" id="shop-heading">Shop Seasonal Arrangements</h2>
+                    <p class="title-P shop-subtitle">
+                        Search by bloom or occasion, save your favorites, customize wrapping, and build your bouquet
+                        cart.
+                    </p>
+                </div>
+
+                <!-- Search, Filter Pills & Sort Controls -->
+                <div class="shop-controls" aria-label="Product catalog filters">
+                    <div class="search-sort-row">
+                        <div class="search-field">
+                            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <label for="shop-search" class="sr-only">Search flowers</label>
+                            <input type="search" id="shop-search" class="search-input"
+                                placeholder="Search tulips, roses, ribbon bouquets, Pink flower trees..."
+                                autocomplete="off">
+                            <button type="button" id="clear-search-btn" class="clear-search-btn"
+                                aria-label="Clear search query" hidden>&times;</button>
+                        </div>
+
+                        <div class="sort-field">
+                            <label for="price-sort" class="sort-label">Sort by</label>
+                            <select id="price-sort" class="sort-select">
+                                <option value="featured">Featured</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                                <option value="name-asc">Name: A to Z</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="filter-bar-row">
+                        <div class="category-filters" id="category-filters" role="group"
+                            aria-label="Filter by category or occasion">
+                            <button type="button" class="filter-pill is-active" data-filter="all">All Flowers</button>
+                            <button type="button" class="filter-pill" data-filter="tulips">Tulips</button>
+                            <button type="button" class="filter-pill" data-filter="roses">Roses</button>
+                            <button type="button" class="filter-pill" data-filter="mixed">Mixed Bouquets</button>
+                            <button type="button" class="filter-pill" data-filter="gifts">Gifts &amp; Vases</button>
+                            <button type="button" class="filter-pill" data-filter="romantic">Romantic</button>
+                            <button type="button" class="filter-pill" data-filter="celebration">Celebration</button>
+                            <button type="button" class="filter-pill filter-pill--favorites" data-filter="favorites">
+                                <span aria-hidden="true">&hearts;</span> Favorites (<span
+                                    id="favorites-filter-count">0</span>)
+                            </button>
+                        </div>
+
+                        <p class="catalog-count" id="catalog-count" aria-live="polite">Showing 9 of 9 arrangements</p>
+                    </div>
+
+                    <div class="active-mood-bar" id="active-mood-bar" hidden>
+                        <span class="active-mood-label">Active Occasion Filter: <strong
+                                id="active-mood-name">Birthday</strong></span>
+                        <button type="button" class="btn-text-muted" id="clear-mood-btn">Clear Occasion &times;</button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Product Grid -->
+                <div class="product-grid" id="product-grid">
+                    <!-- Populated cleanly by script.js using the workspace floral assets -->
+                </div>
+
+                <!-- Empty Filter State -->
+                <div class="empty-state" id="empty-state" hidden>
+                    <div class="empty-state-icon" aria-hidden="true">&#127800;</div>
+                    <h3>No flowers found</h3>
+                    <p id="empty-state-message">No arrangements matched your current search or filter selection.</p>
+                    <button type="button" class="btn-primary" id="reset-filters-btn">Reset Filters</button>
+                </div>
+
+                <noscript>
+                    <p class="noscript-note">Enable JavaScript to use interactive filtering, search, wishlist, and
+                        shopping cart features.</p>
+                </noscript>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             INTERACTIVE "BUILD YOUR OWN BOUQUET" STUDIO
+             =============================================================== -->
+        <section class="builder-section reveal-on-scroll" id="bouquet-builder" aria-labelledby="builder-heading">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Bespoke Studio Configurator</span>
+                    <h2 class="featured-title" id="builder-heading">Build Your Own Bouquet</h2>
+                    <p class="title-P">
+                        Craft a custom floral gift stem by stem—choose your base blooms, bouquet scale, wrapping
+                        palette, and a personal message.
+                    </p>
+                </div>
+
+                <div class="builder-layout">
+                    <!-- Left: Live Interactive Bouquet Preview -->
+                    <aside class="builder-preview-panel" aria-label="Live custom bouquet preview">
+                        <div class="builder-stage" id="builder-stage">
+                            <span class="builder-stage-badge" id="builder-stage-size">Classic &bull; 12 Stems</span>
+                            <div class="builder-flower-visual" id="builder-flower-visual">
+                                <img id="builder-preview-img" src="./images/pngwing 6.png"
+                                    alt="Custom bouquet preview — Velvet Pink Tulips">
+                            </div>
+                            <div class="builder-ribbon-band" id="builder-ribbon-band">
+                                <span class="ribbon-swatch-dot" id="builder-ribbon-dot"></span>
+                                <span id="builder-wrap-preview">Kraft Botanical Paper &bull; Terracotta Rose
+                                    Ribbon</span>
+                            </div>
+
+                            <div class="builder-gift-card" id="builder-gift-preview-card" hidden>
+                                <span class="gift-card-eyebrow">Gift Card Preview</span>
+                                <p id="builder-gift-preview-text"></p>
+                            </div>
+                        </div>
+
+                        <div class="builder-summary-bar">
+                            <div>
+                                <span class="builder-price-label">Custom Bouquet Total (BDT)</span>
+                                <div class="builder-total-price" id="builder-total-price">&#2547;1,600</div>
+                                <span class="builder-summary-meta" id="builder-summary-meta">Velvet Pink Tulips &bull;
+                                    Classic</span>
+                            </div>
+                            <button type="button" class="btn-primary builder-add-btn" id="builder-add-btn">
+                                Add Custom Bouquet to Cart
+                            </button>
+                        </div>
+                    </aside>
+
+                    <!-- Right: 4-Step Configurator Controls -->
+                    <div class="builder-controls-panel">
+                        <!-- Step 1 -->
+                        <div class="builder-step">
+                            <div class="builder-step-header">
+                                <span class="step-num">01</span>
+                                <h3>Choose Base Flowers</h3>
+                            </div>
+                            <div class="builder-flower-grid" id="builder-flower-options" role="radiogroup"
+                                aria-label="Base Flowers">
+                                <!-- Populated by script.js -->
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="builder-step">
+                            <div class="builder-step-header">
+                                <span class="step-num">02</span>
+                                <h3>Select Bouquet Size</h3>
+                            </div>
+                            <div class="builder-size-grid" id="builder-size-options" role="radiogroup"
+                                aria-label="Custom Bouquet Size">
+                                <!-- Populated by script.js -->
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="builder-step">
+                            <div class="builder-step-header">
+                                <span class="step-num">03</span>
+                                <h3>Wrapping &amp; Ribbon Color</h3>
+                            </div>
+                            <div class="builder-sublabel">Paper / Wrap Finish</div>
+                            <div class="qv-pills" id="builder-wrap-options" role="radiogroup"
+                                aria-label="Wrapping Material">
+                                <!-- Populated by script.js -->
+                            </div>
+                            <div class="builder-sublabel builder-sublabel--spaced">Satin Ribbon Color</div>
+                            <div class="ribbon-swatch-row" id="builder-ribbon-options" role="radiogroup"
+                                aria-label="Ribbon Color">
+                                <!-- Populated by script.js -->
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="builder-step">
+                            <div class="builder-step-header builder-step-header--split">
+                                <div class="builder-step-title-group">
+                                    <span class="step-num">04</span>
+                                    <h3>Personalized Gift Note <span class="optional-tag">(Optional)</span></h3>
+                                </div>
+                                <span class="char-counter" id="builder-char-count">0 / 120</span>
+                            </div>
+                            <label for="builder-gift-note" class="sr-only">Personalized Gift Note</label>
+                            <textarea id="builder-gift-note" class="builder-note-input" rows="2" maxlength="120"
+                                placeholder="Write a warm note for the recipient's botanical card..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             SERVICE PROMISE STRIP (Preserving all 3 icons & exact text)
+             =============================================================== -->
+        <section class="extra-section reveal-on-scroll" aria-label="Our Delivery and Service Promises">
+            <div class="container">
+                <div class="extra">
+                    <div class="service-img">
+                        <div class="service-item">
+                            <div class="service-icon-wrap">
+                                <img src="./images/Group 57.png" alt="Same day delivery courier icon" width="72"
+                                    height="72">
+                            </div>
+                            <p class="service-tag-text">Same Day Delivery. Click &amp; Collect.</p>
+                        </div>
+
+                        <div class="service-item">
+                            <div class="service-icon-wrap">
+                                <img src="./images/Group 58.png" alt="Fresh locally grown wrapped bouquet icon"
+                                    width="72" height="72">
+                            </div>
+                            <p class="service-tag-text">Fresh Flowers. Local Growers.</p>
+                        </div>
+
+                        <div class="service-item">
+                            <div class="service-icon-wrap">
+                                <img src="./images/Group 59.png" alt="24/7 customer support icon" width="72"
+                                    height="72">
+                            </div>
+                            <p class="service-tag-text">24/7 Free Support.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             HOT DEAL BANNER (Preserving offer copy, button & pngwing 8)
+             =============================================================== -->
+        <section class="offer reveal-on-scroll" id="deals-offer">
+            <div class="container banner-offer">
+                <div class="heading offer-content">
+                    <span class="eyebrow-badge eyebrow-badge--deal">Limited Time Seasonal Offer</span>
+                    <h2 class="offer-tags">Hot Deal ! Sale Up To 25% Off</h2>
+                    <p class="heading-p">
+                        It is a long established fact that a reader will be distracted <br class="desktop-br"> by the
+                        readable <br class="desktop-br">content of a page when looking at its layout.
+                    </p>
+                    <div class="offer-actions">
+                        <button type="button" class="sign-up-btn btn-primary">Sign Up</button>
+                        <button type="button" class="btn-secondary" data-quick-view="vase-crimson-tulips">Quick View
+                            Vase Deal</button>
+                    </div>
+                </div>
+
+                <div class="heading-image offer-image-wrap" data-quick-view="vase-crimson-tulips" role="button"
+                    tabindex="0" aria-label="Quick view Scarlet Majesty Vase Bouquet">
+                    <img src="./images/pngwing 8.png"
+                        alt="Crimson red tulips arranged in a glass vase with white ribbon" width="350" height="440">
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             CUSTOMER STORIES & REVIEWS CAROUSEL
+             =============================================================== -->
+        <section class="reviews-section reveal-on-scroll" id="reviews-section" aria-labelledby="reviews-heading">
+            <div class="container">
+                <div class="reviews-top-bar">
+                    <div>
+                        <span class="section-kicker">Community Love</span>
+                        <h2 class="featured-title reviews-title" id="reviews-heading">Customer Stories &amp; Reviews
+                        </h2>
+                        <p class="reviews-rating-summary" id="reviews-rating-summary">
+                            <strong>4.9 &starf;</strong> average across <span id="reviews-total-count">4</span> verified
+                            floral deliveries
+                        </p>
+                    </div>
+                    <button type="button" class="btn-secondary" id="open-review-modal-btn">Write a Review</button>
+                </div>
+
+                <div class="reviews-carousel" id="reviews-carousel" role="region" aria-roledescription="carousel"
+                    aria-label="Customer reviews">
+                    <button type="button" class="carousel-arrow carousel-arrow--prev" id="reviews-prev-btn"
+                        aria-label="Previous review">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+
+                    <div class="reviews-viewport">
+                        <div class="reviews-track" id="reviews-track" aria-live="polite">
+                            <!-- Populated cleanly by script.js -->
+                        </div>
+                    </div>
+
+                    <button type="button" class="carousel-arrow carousel-arrow--next" id="reviews-next-btn"
+                        aria-label="Next review">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="reviews-dots" id="reviews-dots" role="tablist" aria-label="Select customer review slide">
+                    <!-- Populated by script.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             INSTAGRAM GALLERY (Preserving all 4 gallery photos & heading)
+             =============================================================== -->
+        <section class="featured instagram-section reveal-on-scroll" id="instagram">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">@FlowerShop.Studio</span>
+                    <h2 class="featured-title">Instagram</h2>
+                    <p class="title-P">
+                        It is a long established fact that a reader will be distracted by the readable <br
+                            class="desktop-br">content of a page when looking at its layout.
+                    </p>
+                </div>
+
+                <div class="featured-images social">
+                    <figure class="social-card" data-quick-view="roses-blush-flatlay" tabindex="0" role="button"
+                        aria-label="Quick view Blush Garden Rose Flatlay">
+                        <img src="./images/Flower 01.png" alt="Blush pink garden roses and buds with fern leaves"
+                            width="280" height="330">
+                        <figcaption class="social-overlay"><span>View Bouquet</span></figcaption>
+                    </figure>
+
+                    <figure class="social-card" data-quick-view="cosmos-meadow" tabindex="0" role="button"
+                        aria-label="Quick view Wild Meadow Cosmos Bunch">
+                        <img src="./images/Rectangle 4.png"
+                            alt="White and magenta cosmos wildflowers botanical arrangement" width="280" height="330">
+                        <figcaption class="social-overlay"><span>View Bouquet</span></figcaption>
+                    </figure>
+
+                    <figure class="social-card" data-quick-view="mug-spring-blooms" tabindex="0" role="button"
+                        aria-label="Quick view Morning Blossom Ceramic Mug">
+                        <img src="./images/Rectangle 5.png"
+                            alt="White ceramic mug filled with pastel hyacinth, daisies, and daffodils" width="280"
+                            height="330">
+                        <figcaption class="social-overlay"><span>View Bouquet</span></figcaption>
+                    </figure>
+
+                    <figure class="social-card" data-quick-view="roses-crimson-duo" tabindex="0" role="button"
+                        aria-label="Quick view Classic Velvet Red Rose Duo">
+                        <img src="./images/Rectangle 6.png" alt="Two classic velvet crimson red roses with fresh leaves"
+                            width="280" height="330">
+                        <figcaption class="social-overlay"><span>View Bouquet</span></figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             QUOTE & VIDEO SPOTLIGHT (Preserving quote, author, brand greet & iframe)
+             =============================================================== -->
+        <section class="mine-section reveal-on-scroll" aria-label="Floral Inspiration and Studio Video">
+            <div class="container">
+                <div class="mine">
+                    <div class="mine-copy">
+                        <span class="section-kicker">Studio Reflection</span>
+                        <blockquote class="own">
+                            <strong>&ldquo;Happiness held is the seed; Happiness shared is the flower.&rdquo;</strong>
+                            <cite class="quote-author">-John Harrigan</cite>
+                        </blockquote>
+                        <p class="greet">
+                            Stay with <span class="brand-accent">Flower</span>Shop
+                        </p>
+                    </div>
+
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/pZVdQLn_E5w" title="YouTube video player"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             FLOWER CARE GUIDE & INTERACTIVE FAQ ACCORDION
+             =============================================================== -->
+        <section class="care-faq-section reveal-on-scroll" id="care-faq-section" aria-labelledby="care-faq-heading">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Botanical Know-How</span>
+                    <h2 class="featured-title" id="care-faq-heading">Flower Care Guide &amp; FAQ</h2>
+                    <p class="title-P">
+                        Simple rituals to keep your stems radiant longer, plus quick answers about local delivery and
+                        custom orders.
+                    </p>
+                </div>
+
+                <div class="care-faq-grid">
+                    <!-- Left Column: Visual Care Tips -->
+                    <div class="care-tips-column">
+                        <article class="care-tip-card">
+                            <div class="care-icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Watering</h3>
+                                <p>Fill a clean vase two-thirds full with cool water and refresh it completely every 48
+                                    hours to prevent stem clouding.</p>
+                            </div>
+                        </article>
+
+                        <article class="care-tip-card">
+                            <div class="care-icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="6" cy="6" r="3"></circle>
+                                    <circle cx="6" cy="18" r="3"></circle>
+                                    <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+                                    <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+                                    <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Trimming</h3>
+                                <p>Snip 1&ndash;2 cm off each stem at a sharp 45&deg; angle using clean shears so blooms
+                                    draw water efficiently.</p>
+                            </div>
+                        </article>
+
+                        <article class="care-tip-card">
+                            <div class="care-icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="4"></circle>
+                                    <path
+                                        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Sunlight</h3>
+                                <p>Display arrangements in bright, indirect light away from heating vents, radiators,
+                                    and ripening fruit bowls.</p>
+                            </div>
+                        </article>
+
+                        <article class="care-tip-card">
+                            <div class="care-icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                    <path d="M9 12l2 2 4-4"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Longevity</h3>
+                                <p>Remove foliage sitting below the waterline and stir in our included botanical flower
+                                    food packet for 7&ndash;10+ days of bloom.</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Right Column: Accessible FAQ Accordion -->
+                    <div class="faq-column" id="faq-accordion">
+                        <div class="faq-item">
+                            <h3 class="faq-heading">
+                                <button type="button" class="faq-trigger" aria-expanded="true"
+                                    aria-controls="faq-panel-1" id="faq-btn-1">
+                                    <span>How does same-day delivery &amp; Click &amp; Collect work?</span>
+                                    <span class="faq-chevron" aria-hidden="true">+</span>
+                                </button>
+                            </h3>
+                            <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+                                <p>Orders placed before 2:00 PM local time qualify for same-day hand delivery across
+                                    Dhaka or studio pickup. Orders over &#2547;2,500 BDT enjoy complimentary delivery
+                                    automatically in your cart.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="faq-heading">
+                                <button type="button" class="faq-trigger" aria-expanded="false"
+                                    aria-controls="faq-panel-2" id="faq-btn-2">
+                                    <span>What is covered by your freshness guarantee?</span>
+                                    <span class="faq-chevron" aria-hidden="true">+</span>
+                                </button>
+                            </h3>
+                            <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" hidden>
+                                <p>All flowers are harvested from local partner growers and conditioned daily. Every
+                                    bouquet is backed by a 7-day freshness promise—if blooms arrive anything short of
+                                    radiant, we replace them free of charge.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="faq-heading">
+                                <button type="button" class="faq-trigger" aria-expanded="false"
+                                    aria-controls="faq-panel-3" id="faq-btn-3">
+                                    <span>Can I customize stem colors, wrapping, or gift cards?</span>
+                                    <span class="faq-chevron" aria-hidden="true">+</span>
+                                </button>
+                            </h3>
+                            <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" hidden>
+                                <p>Yes! Use our interactive <strong>Build Your Own Bouquet Studio</strong> above to
+                                    select your base flowers, size, paper wrap, satin ribbon hue, and personalized card
+                                    note—or message our florists via the inquiry form for bespoke events.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="faq-heading">
+                                <button type="button" class="faq-trigger" aria-expanded="false"
+                                    aria-controls="faq-panel-4" id="faq-btn-4">
+                                    <span>What is your order modification &amp; cancellation policy?</span>
+                                    <span class="faq-chevron" aria-hidden="true">+</span>
+                                </button>
+                            </h3>
+                            <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" hidden>
+                                <p>You can update delivery addresses, gift notes, or cancel for a full refund up to 12
+                                    hours before your scheduled delivery date. Check real-time preparation progress
+                                    anytime using our <strong>Track Order</strong> tool.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             CUSTOM ORDER & CONTACT INQUIRY FORM
+             =============================================================== -->
+        <section class="contact-section reveal-on-scroll" id="contact" aria-labelledby="contact-heading">
+            <div class="container">
+                <div class="contact-card">
+                    <div class="contact-info">
+                        <span class="section-kicker">Bespoke Floristry</span>
+                        <h2 class="featured-title contact-title" id="contact-heading">Custom Bouquets &amp; Inquiries
+                        </h2>
+                        <p class="contact-lead">
+                            Planning a wedding, anniversary, or bespoke floral gift? Send our florists a note for
+                            tailored seasonal stem recommendations and same-day delivery slots.
+                        </p>
+                        <ul class="contact-details-list">
+                            <li><strong>Studio Hours:</strong> Daily, 8:00 AM &ndash; 8:00 PM (BST)</li>
+                            <li><strong>Same-Day Cutoff:</strong> Order before 2:00 PM</li>
+                            <li><strong>Dhaka Studio Support:</strong> hello@flowershop.com</li>
+                        </ul>
+                    </div>
+
+                    <form class="contact-form" id="contact-form" novalidate>
+                        <div class="form-row-two">
+                            <div class="form-group">
+                                <label for="contact-name">Your Name</label>
+                                <input type="text" id="contact-name" name="name" placeholder="e.g. Tasnim Rahman"
+                                    required>
+                                <span class="field-error" id="err-contact-name" role="alert"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">Email Address</label>
+                                <input type="email" id="contact-email" name="email" placeholder="tasnim@example.com"
+                                    required>
+                                <span class="field-error" id="err-contact-email" role="alert"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-occasion">Occasion or Inquiry Type</label>
+                            <select id="contact-occasion" name="occasion">
+                                <option value="Custom Bouquet">Custom Bouquet Request</option>
+                                <option value="Wedding & Events">Wedding &amp; Events</option>
+                                <option value="Corporate Gifting">Corporate Gifting</option>
+                                <option value="Order Support">Existing Order Support</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-message">Message &amp; Preferred Blooms</label>
+                            <textarea id="contact-message" name="message" rows="3"
+                                placeholder="Tell us your favorite colors, flowers, or delivery date..."
+                                required></textarea>
+                            <span class="field-error" id="err-contact-message" role="alert"></span>
+                        </div>
+
+                        <button type="submit" class="btn-primary contact-submit-btn">Send Floral Inquiry</button>
+                        <div class="form-feedback" id="contact-feedback" role="status" aria-live="polite" hidden></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             LATEST DEALS NEWSLETTER (Preserving Rectangle 9.png & exact copy)
+             =============================================================== -->
+        <section class="deals-section reveal-on-scroll" id="deals">
+            <div class="container">
+                <div class="Last">
+                    <div class="deals-inner">
+                        <h2 class="featured-title">Get The Latest Deals</h2>
+                        <p class="title-P deals-subtitle">
+                            $30 coupon for first shopping
+                        </p>
+
+                        <form class="input newsletter-form" id="newsletter-form" novalidate>
+                            <label for="newsletter-email" class="sr-only">Enter your email here</label>
+                            <input class="in1" id="newsletter-email" type="email" placeholder="Enter your email here"
+                                required>
+                            <button class="in2 btn-primary" type="submit">Subscribe</button>
+                        </form>
+                        <div class="newsletter-feedback" id="newsletter-feedback" role="status" aria-live="polite"
+                            hidden></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================
+         FOOTER (Preserving exact brand title, paragraph & copyright)
+         =================================================================== -->
+    <footer>
+        <div class="footer-part">
+            <div class="container footer-inner">
+                <h2 class="featured-title footer-brand"><span class="brand-accent">Flower</span>Shop</h2>
+                <p class="title-P footer-desc">
+                    It is a long established fact that a reader will be distracted by the readable <br
+                        class="desktop-br">content of a page when looking at its layout.
+                </p>
+                <div class="footer-links" aria-label="Footer navigation">
+                    <a href="#home">Home</a>
+                    <a href="#featured">Featured</a>
+                    <a href="#occasions-section">Occasions</a>
+                    <a href="#shop">Shop</a>
+                    <a href="#bouquet-builder">Bouquet Studio</a>
+                    <a href="#reviews-section">Reviews</a>
+                    <a href="#care-faq-section">Care &amp; FAQ</a>
+                    <button type="button" class="footer-track-link" id="footer-track-btn">Track Order</button>
+                </div>
+                <p class="copy">@2026-2027, FlowerShop.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================
+         PRODUCT QUICK-VIEW MODAL
+         =================================================================== -->
+    <div class="modal-backdrop" id="quick-view-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
+        <div class="modal-dialog quick-view-dialog">
+            <button type="button" class="modal-close-btn" id="qv-close-btn"
+                aria-label="Close product quick view">&times;</button>
+
+            <div class="qv-layout">
+                <div class="qv-media" id="qv-media-box">
+                    <span class="qv-badge" id="qv-badge" hidden>Featured</span>
+                    <img id="qv-image" src="./images/pngwing 6.png" alt="">
+                </div>
+
+                <div class="qv-details">
+                    <p class="qv-category" id="qv-category">Tulips &bull; Romantic</p>
+                    <h3 class="qv-title" id="qv-title">Pink flower trees</h3>
+                    <p class="qv-subtitle" id="qv-subtitle"></p>
+
+                    <div class="qv-price-row">
+                        <span class="qv-price" id="qv-price">&#2547;1,350</span>
+                        <span class="qv-compare-price" id="qv-compare-price" hidden></span>
+                    </div>
+
+                    <p class="qv-description" id="qv-description"></p>
+                    <p class="qv-care" id="qv-care"></p>
+
+                    <div class="qv-option-group">
+                        <span class="qv-option-label">Bouquet Size</span>
+                        <div class="qv-pills" id="qv-size-options" role="radiogroup" aria-label="Bouquet Size">
+                            <!-- Populated by script.js -->
+                        </div>
+                    </div>
+
+                    <div class="qv-option-group">
+                        <span class="qv-option-label">Wrapping Style</span>
+                        <div class="qv-pills" id="qv-wrap-options" role="radiogroup" aria-label="Wrapping Style">
+                            <!-- Populated by script.js -->
+                        </div>
+                    </div>
+
+                    <div class="qv-actions-row">
+                        <div class="qty-stepper" aria-label="Select quantity">
+                            <button type="button" class="qty-btn" id="qv-qty-dec"
+                                aria-label="Decrease quantity">&minus;</button>
+                            <span class="qty-value" id="qv-qty-value">1</span>
+                            <button type="button" class="qty-btn" id="qv-qty-inc"
+                                aria-label="Increase quantity">+</button>
+                        </div>
+
+                        <button type="button" class="btn-primary qv-add-btn" id="qv-add-cart-btn">Add to Cart</button>
+
+                        <button type="button" class="wishlist-modal-btn" id="qv-wishlist-btn"
+                            aria-label="Save to favorites" aria-pressed="false">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" aria-hidden="true">
+                                <path
+                                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                                </path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         SLIDE-OVER SHOPPING CART DRAWER
+         =================================================================== -->
+    <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title"
+        hidden>
+        <div class="cart-drawer-header">
+            <div>
+                <h2 id="cart-drawer-title">Your Flower Cart</h2>
+                <p class="cart-drawer-sub"><span id="cart-drawer-count">0</span> items selected</p>
+            </div>
+            <button type="button" class="modal-close-btn" id="cart-close-btn"
+                aria-label="Close shopping cart">&times;</button>
+        </div>
+
+        <div class="delivery-progress-box">
+            <p class="delivery-progress-text" id="delivery-progress-text">Add &#2547;2,500 more for complimentary
+                delivery</p>
+            <div class="delivery-progress-track" aria-hidden="true">
+                <div class="delivery-progress-fill" id="delivery-progress-bar"></div>
+            </div>
+        </div>
+
+        <div class="cart-drawer-body">
+            <div class="cart-items-list" id="cart-items-list">
+                <!-- Cart items rendered by script.js -->
+            </div>
+
+            <div class="cart-empty-state" id="cart-empty-state">
+                <div class="empty-state-icon" aria-hidden="true">&#127799;</div>
+                <h3>Your bouquet cart is empty</h3>
+                <p>Explore our fresh seasonal blooms and add your favorite arrangements.</p>
+                <button type="button" class="btn-primary" id="cart-browse-btn">Browse Flowers</button>
+            </div>
+        </div>
+
+        <div class="cart-drawer-footer" id="cart-summary" hidden>
+            <div class="cart-summary-rows">
+                <div class="summary-row">
+                    <span>Subtotal (BDT)</span>
+                    <span id="cart-subtotal">&#2547;0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Botanical Delivery</span>
+                    <span id="cart-delivery">&#2547;120</span>
+                </div>
+                <div class="summary-row summary-row--total">
+                    <span>Estimated Total (BDT)</span>
+                    <span id="cart-total">&#2547;0</span>
+                </div>
+            </div>
+
+            <div class="cart-footer-actions">
+                <button type="button" class="btn-primary checkout-trigger-btn" id="checkout-open-btn">Proceed to
+                    Checkout</button>
+                <button type="button" class="btn-text-muted" id="clear-cart-btn">Clear Cart</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===================================================================
+         INTERACTIVE CHECKOUT MODAL
+         =================================================================== -->
+    <div class="modal-backdrop" id="checkout-modal" role="dialog" aria-modal="true"
+        aria-labelledby="checkout-modal-title" hidden>
+        <div class="modal-dialog checkout-dialog">
+            <button type="button" class="modal-close-btn" id="checkout-close-btn"
+                aria-label="Close checkout modal">&times;</button>
+
+            <div id="checkout-form-view">
+                <div class="checkout-header">
+                    <span class="section-kicker">Express Botanical Checkout</span>
+                    <h2 id="checkout-modal-title">Complete Your Floral Order</h2>
+                </div>
+
+                <div class="checkout-grid">
+                    <form class="checkout-form" id="checkout-form" novalidate>
+                        <div class="form-group">
+                            <label for="co-name">Recipient / Full Name</label>
+                            <input type="text" id="co-name" name="fullName" placeholder="e.g. Nadim Ahmed" required>
+                            <span class="field-error" id="err-co-name" role="alert"></span>
+                        </div>
+
+                        <div class="form-row-two">
+                            <div class="form-group">
+                                <label for="co-email">Email for Receipt</label>
+                                <input type="email" id="co-email" name="email" placeholder="nadim@example.com" required>
+                                <span class="field-error" id="err-co-email" role="alert"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="co-phone">Phone Number</label>
+                                <input type="tel" id="co-phone" name="phone" placeholder="+880 1711-234567" required>
+                                <span class="field-error" id="err-co-phone" role="alert"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="co-address">Delivery Street Address</label>
+                            <input type="text" id="co-address" name="address"
+                                placeholder="House 18, Road 7, Dhanmondi, Dhaka 1205" required>
+                            <span class="field-error" id="err-co-address" role="alert"></span>
+                        </div>
+
+                        <div class="form-row-two">
+                            <div class="form-group">
+                                <label for="co-date">Preferred Delivery Date</label>
+                                <input type="date" id="co-date" name="deliveryDate" required>
+                                <span class="field-error" id="err-co-date" role="alert"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="co-note">Gift Card Note (Optional)</label>
+                                <input type="text" id="co-note" name="giftNote" placeholder="Warmest wishes!">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary checkout-submit-btn">Place Floral Order</button>
+                    </form>
+
+                    <aside class="checkout-summary-card" aria-label="Order summary">
+                        <h3>Order Summary</h3>
+                        <div class="checkout-order-list" id="checkout-order-summary">
+                            <!-- Populated by script.js -->
+                        </div>
+                    </aside>
+                </div>
+            </div>
+
+            <div class="checkout-success-view" id="checkout-success-view" hidden>
+                <div class="success-checkmark" aria-hidden="true">&#10003;</div>
+                <span class="section-kicker">Order Confirmed</span>
+                <h2>Thank You for Your Order!</h2>
+                <p class="success-ref">Order Reference: <strong id="checkout-order-ref">#FLW-2026-1042</strong></p>
+                <p id="checkout-success-details" class="success-details"></p>
+                <div class="success-actions">
+                    <button type="button" class="btn-secondary" id="checkout-track-order-btn">Track This Order</button>
+                    <button type="button" class="btn-primary" id="checkout-done-btn">Continue Shopping</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         WRITE A REVIEW MODAL
+         =================================================================== -->
+    <div class="modal-backdrop" id="review-modal" role="dialog" aria-modal="true" aria-labelledby="review-modal-title"
+        hidden>
+        <div class="modal-dialog review-dialog">
+            <button type="button" class="modal-close-btn" id="review-close-btn"
+                aria-label="Close write review modal">&times;</button>
+
+            <span class="section-kicker">Share Your Experience</span>
+            <h2 class="modal-heading" id="review-modal-title">Write a Customer Review</h2>
+
+            <form class="checkout-form" id="review-form" novalidate>
+                <div class="form-row-two">
+                    <div class="form-group">
+                        <label for="rev-name">Your Name</label>
+                        <input type="text" id="rev-name" placeholder="e.g. Farhana Akter" required>
+                        <span class="field-error" id="err-rev-name" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rev-bouquet">Bouquet Ordered</label>
+                        <select id="rev-bouquet">
+                            <!-- Populated by script.js -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row-two">
+                    <div class="form-group">
+                        <span class="field-label-inline">Star Rating</span>
+                        <div class="star-picker" id="rev-rating-group" role="radiogroup" aria-label="Star rating">
+                            <button type="button" class="star-btn is-active" data-rating="1"
+                                aria-label="1 star">&#9733;</button>
+                            <button type="button" class="star-btn is-active" data-rating="2"
+                                aria-label="2 stars">&#9733;</button>
+                            <button type="button" class="star-btn is-active" data-rating="3"
+                                aria-label="3 stars">&#9733;</button>
+                            <button type="button" class="star-btn is-active" data-rating="4"
+                                aria-label="4 stars">&#9733;</button>
+                            <button type="button" class="star-btn is-active" data-rating="5"
+                                aria-label="5 stars">&#9733;</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rev-occasion">Occasion (Optional)</label>
+                        <input type="text" id="rev-occasion" placeholder="e.g. Anniversary, Birthday">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="rev-text">Your Review</label>
+                    <textarea id="rev-text" rows="3"
+                        placeholder="Tell us how fresh the flowers arrived and what stood out..." required></textarea>
+                    <span class="field-error" id="err-rev-text" role="alert"></span>
+                </div>
+
+                <button type="submit" class="btn-primary">Publish Review</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         ORDER STATUS TRACKER MODAL
+         =================================================================== -->
+    <div class="modal-backdrop" id="track-modal" role="dialog" aria-modal="true" aria-labelledby="track-modal-title"
+        hidden>
+        <div class="modal-dialog track-dialog">
+            <button type="button" class="modal-close-btn" id="track-close-btn"
+                aria-label="Close order tracker">&times;</button>
+
+            <span class="section-kicker">Live Delivery Progress</span>
+            <h2 class="modal-heading" id="track-modal-title">Track Your Floral Order</h2>
+            <p class="track-subtitle">Enter your checkout reference (for example, <code>#FLW-2026-1042</code>) to check
+                hand-tying and courier progress.</p>
+
+            <form class="track-search-form" id="track-form" novalidate>
+                <label for="track-order-input" class="sr-only">Order reference ID</label>
+                <input type="text" id="track-order-input" class="track-input" placeholder="#FLW-2026-1042"
+                    autocomplete="off" required>
+                <button type="submit" class="btn-primary">Track Status</button>
+            </form>
+
+            <div class="track-recent-row" id="track-recent-orders">
+                <!-- Quick order chips populated by script.js -->
+            </div>
+
+            <div class="track-feedback-msg" id="track-empty-msg" hidden></div>
+
+            <div class="track-result-card" id="track-result" hidden>
+                <div class="track-result-head">
+                    <div>
+                        <span class="track-ref-badge" id="track-res-ref">#FLW-2026-1042</span>
+                        <h3 id="track-res-recipient">Farhana Kabir</h3>
+                        <p id="track-res-meta" class="track-res-meta"></p>
+                    </div>
+                    <span class="track-status-pill" id="track-res-status">Hand-Tying Bouquet</span>
+                </div>
+
+                <ol class="track-stepper" id="track-stepper" aria-label="Delivery progress stages">
+                    <li class="track-step" data-step="0">
+                        <span class="track-step-dot">1</span>
+                        <span class="track-step-label">Order Confirmed</span>
+                    </li>
+                    <li class="track-step" data-step="1">
+                        <span class="track-step-dot">2</span>
+                        <span class="track-step-label">Hand-Tying Bouquet</span>
+                    </li>
+                    <li class="track-step" data-step="2">
+                        <span class="track-step-dot">3</span>
+                        <span class="track-step-label">Out for Delivery</span>
+                    </li>
+                    <li class="track-step" data-step="3">
+                        <span class="track-step-dot">4</span>
+                        <span class="track-step-label">Delivered</span>
+                    </li>
+                </ol>
+
+                <div class="track-preview-bar">
+                    <span class="track-items-summary" id="track-res-items"></span>
+                    <button type="button" class="btn-text-muted" id="track-advance-btn">Simulate Next Stage
+                        &rarr;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         FLOATING BACK TO TOP & TOAST REGION
+         =================================================================== -->
+    <button type="button" class="back-to-top-btn" id="back-to-top-btn" aria-label="Back to top" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+</body>
+
+</html>
